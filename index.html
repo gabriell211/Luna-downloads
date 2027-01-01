@@ -1,6 +1,37 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Luna AI · Modelos</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0; url=./modelos.json">
-<meta name="robots" content="noindex"></head>
-<body><a href="./modelos.json">Catálogo de modelos da Luna AI em JSON</a></body></html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Luna · Downloads</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#322451,transparent 52%),#0c0b14;color:#f7f6ff;font:17px/1.55 system-ui}main{max-width:870px;margin:auto;padding:6vh 6vw;min-height:100vh}header{font-weight:650;display:flex;align-items:center;gap:14px}i{display:block;width:33px;height:33px;border-radius:100%;box-shadow:inset 9px -7px #bfa7ff;transform:rotate(-16deg)}h1{font-size:clamp(42px,7vw,74px);line-height:1.04;letter-spacing:-.055em;margin:10vh 0 22px}p,li{color:#ccc6dc;max-width:590px}a{color:#dacfff}#download{display:inline-block;margin:20px 0 4px;border-radius:12px;padding:15px 24px;background:#c6afff;color:#19112a;font-weight:700;text-decoration:none}small{display:block;color:#bdb4d1}section{border-top:1px solid #ffffff24;margin-top:46px}code{overflow-wrap:anywhere;color:#ded1ff}footer{margin:40px 0 0;font-size:14px}ol{padding-left:22px}
+</style></head><body><main><header><i></i>Luna &nbsp; / &nbsp; Downloads</header>
+<h1>Luna Independente<br>0.4</h1>
+<p>Consulte 480 lições, resolva cálculos e crie funções para listas em Python e JavaScript. O Estúdio monta uma arena jogável e cenas simples para o Blender.</p>
+<a id="download" href="./Baixar-Luna.py" download>Baixar Luna ↓</a>
+<small>ZIP · 18,3 MB · Python 3.11 ou 3.12 · Uso offline</small><div role="status" id="info"></div><a href="./Baixar-Luna.py" download>Baixador Python</a>
+<section><h2>Primeiros passos</h2><ol><li>Extraia o ZIP inteiro em uma pasta separada.</li><li>No Windows, abra <strong>Iniciar Luna.cmd</strong>. No Linux, execute <code>python3 -BS luna.py</code> dentro da pasta extraída.</li><li>Abra <a href="http://127.0.0.1:8771/">127.0.0.1:8771</a> no navegador. Para encerrar, pressione Ctrl+C no terminal.</li></ol>
+<p>Esta edição usa redes próprias para tarefas específicas. Funciona sem chaves de API. A criação de cenas requer o Blender instalado.</p>
+<details><summary>Conferir SHA-256</summary><code>4b53ade3532a3a77ead1740ada69ccb2d51c83e1abb27ead8b81dfba5f0acac4</code></details></section>
+<footer><a href="./modelos.json">Catálogo JSON</a> &nbsp; · &nbsp; <a href="./modelos-legado.json">Catálogo anterior</a></footer></main><script>const button=document.querySelector('#download'),info=document.querySelector('#info');
+button.onclick=async event=>{
+ event.preventDefault();
+ if(button.dataset.busy)return;
+ button.dataset.busy='1';
+ try{
+ const chunks=[],parts=["pacote/Luna-Independente-0.4.zip.001","pacote/Luna-Independente-0.4.zip.002","pacote/Luna-Independente-0.4.zip.003","pacote/Luna-Independente-0.4.zip.004","pacote/Luna-Independente-0.4.zip.005","pacote/Luna-Independente-0.4.zip.006","pacote/Luna-Independente-0.4.zip.007"];
+ for(const [i,path] of parts.entries()){
+ info.textContent='Baixando parte '+(i+1)+' de '+parts.length;
+ const res=await fetch(location.protocol==='file:'?'https://raw.githubusercontent.com/gabriell211/Luna-downloads/main/'+path:'./'+path);
+ if(!res.ok)throw Error();
+ const data=await res.arrayBuffer();
+ if(data.byteLength!==Math.min(3000000,18305714-i*3000000))throw Error();
+ chunks.push(data);
+ }
+ const blob=new Blob(chunks,{type:'application/zip'});
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('');
+ if(hash!=='4b53ade3532a3a77ead1740ada69ccb2d51c83e1abb27ead8b81dfba5f0acac4')throw Error();
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(blob);link.download='Luna-Independente-0.4.zip';link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+ info.textContent='ZIP verificado. Se o download não iniciar, use o baixador Python.';
+ }catch{info.textContent='Não foi possível validar o ZIP. Tente novamente ou use o baixador Python.'}
+ finally{delete button.dataset.busy}
+};</script></body></html>
